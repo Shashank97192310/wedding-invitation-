@@ -840,6 +840,10 @@
 
       <!-- 2. COUPLE SECTION (NAMES ONLY) -->
       <section class="card-section couple-section" aria-label="Couple Details">
+        <p class="invitation-lead" style="margin-top: 0; margin-bottom: 4px;">
+          Together with their families, invite you to celebrate the joyous union of
+        </p>
+
         <h1 class="couple-name">Shashank</h1>
 
         <div class="ampersand-ornament" aria-hidden="true">
@@ -847,10 +851,6 @@
         </div>
 
         <h2 class="couple-name">Saanvi</h2>
-
-        <p class="invitation-lead">
-          Cordially invite you to grace the auspicious occasion of their wedding with your presence and blessings.
-        </p>
       </section>
 
       <!-- 3. LIVE COUNTDOWN TIMER -->
@@ -879,7 +879,7 @@
           </div>
         </div>
 
-        <p id="cd-status" class="countdown-note">Tuesday, February 2, 2027 • Muhurta at 12:05 PM IST</p>
+        <p id="cd-status" class="countdown-note">Counting down to the Auspicious Muhurta • Feb 2, 2027 at 12:05 PM</p>
       </section>
 
       <!-- 4. WEDDING EVENTS SCHEDULE (TWO-COLUMN GRID) -->
@@ -896,10 +896,10 @@
             <h4 class="event-title">Engagement Ceremony</h4>
             <div class="event-meta">
               <p class="event-date">Monday, February 1, 2027</p>
-              <p class="event-subtime">6:00 PM Onwards • Evening Reception &amp; Ring Ceremony</p>
+              <p class="event-subtime">Evening Ceremony</p>
               <p class="event-venue">
-                Khamitkar Bhavan Mangal Karyala<br />
-                (Khamitkar Kalyana Mantap), Kalaburagi
+                Khamitkar Bhavan Mangal Karyala,<br />
+                Kalaburagi
               </p>
             </div>
             <p>An evening of ring exchange, music, and joyful family celebrations.</p>
@@ -908,13 +908,13 @@
           <!-- Card 2: Wedding Ceremony & Lunch -->
           <div class="event-card">
             <span class="event-tag">Ceremony II</span>
-            <h4 class="event-title">Wedding Ceremony (Muhurta)</h4>
+            <h4 class="event-title">Wedding Ceremony</h4>
             <div class="event-meta">
               <p class="event-date">Tuesday, February 2, 2027</p>
-              <p class="event-subtime">Muhurta at 12:05 PM • Followed by Wedding Lunch</p>
+              <p class="event-subtime">Muhurta at 12:05 PM</p>
               <p class="event-venue">
-                Khamitkar Bhavan Mangal Karyala<br />
-                (Khamitkar Kalyana Mantap), Kalaburagi
+                Khamitkar Bhavan Mangal Karyala,<br />
+                Kalaburagi
               </p>
             </div>
             <p>Sacred Vedic wedding rituals followed by a wedding lunch.</p>
@@ -947,7 +947,7 @@
 
           <a
             id="google-calendar-btn"
-            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shashank+%26+Saanvi+-+Wedding+Ceremony&dates=20270202T120500/20270202T150000&ctz=Asia/Kolkata&location=Khamitkar+Bhavan+Mangal+Karyala,+Kalaburagi+-+https://maps.app.goo.gl/4RAABTHAXJuh7o3g9&details=Engagement+on+Feb+1,+2027+(6:00+PM)+%26+Wedding+Ceremony+Muhurta+on+Feb+2,+2027+at+12:05+PM+IST+followed+by+wedding+lunch."
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shashank+%26+Saanvi+-+Wedding+Ceremony&dates=20270202T063500Z/20270202T093000Z&location=https%3A%2F%2Fmaps.app.goo.gl%2F4RAABTHAXJuh7o3g9&details=Sacred+Vedic+wedding+rituals+at+Khamitkar+Bhavan+Mangal+Karyala,+Kalaburagi.+Muhurta+at+12:05+PM+IST,+followed+by+wedding+lunch.+Engagement+Ceremony+on+Monday,+Feb+1,+2027."
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-outline"
@@ -974,7 +974,6 @@
         </div>
 
         <p style="font-size: 0.92rem; color: var(--ivory-muted); margin-top: 4px;">
-          Using Apple Calendar or Outlook?
           <button
             type="button"
             id="save-calendar-btn"
@@ -988,9 +987,9 @@
         <div class="rsvp-header-wrap">
           <p class="section-eyebrow">Kindly Respond &amp; Share Your Wishes</p>
           <h3 class="section-title">RSVP &amp; Wall of Blessings</h3>
-          <span id="backend-status-badge" class="backend-status-badge preview">
+          <span id="backend-status-badge" class="backend-status-badge connected">
             <span class="status-dot"></span>
-            <span id="backend-status-text">Checking RSVP Backend...</span>
+            <span id="backend-status-text">Google Sheets RSVP Connected</span>
           </span>
         </div>
 
@@ -1010,20 +1009,20 @@
             <div class="form-group">
               <label for="guest-attending" class="form-label">Attendance *</label>
               <select id="guest-attending" class="form-control">
-                <option value="Joyfully Attending">Joyfully Attending</option>
-                <option value="Regretfully Unable to Attend">Regretfully Unable to Attend</option>
+                <option value="Joyfully attending">Joyfully attending</option>
+                <option value="Regretfully unable to attend">Regretfully unable to attend</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="guest-count" class="form-label">Guests *</label>
+              <label for="guest-count" class="form-label">Number of Guests *</label>
               <select id="guest-count" class="form-control">
-                <option value="1">1 Guest</option>
-                <option value="2" selected>2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4">4 Guests</option>
-                <option value="5">5 Guests</option>
-                <option value="6+">6+ Guests</option>
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6+">6+</option>
               </select>
             </div>
           </div>
@@ -1083,7 +1082,7 @@
             <div class="wish-item">
               <div class="wish-meta">
                 <span class="wish-author">Close Friends &amp; Well-Wishers</span>
-                <span class="wish-status">Joyfully Attending • 4 Guests</span>
+                <span class="wish-status">Joyfully attending • 4 Guests</span>
               </div>
               <p class="wish-text">
                 "Heartiest congratulations to both of you! Excited to celebrate with you in Kalaburagi on February 1 &amp; 2, 2027."
@@ -1108,7 +1107,7 @@
           </svg>
         </div>
 
-        <p class="footer-regards">With love &amp; warm regards, Shashank &amp; Saanvi</p>
+        <p class="footer-regards">With love, Shashank &amp; Saanvi • February 2, 2027</p>
         <p class="footer-presence">Awaiting your gracious presence</p>
       </footer>
 
@@ -1118,33 +1117,21 @@
   <script>
     (function () {
       /* ========================================================================
-         GOOGLE FORMS & GOOGLE SHEETS RSVP BACKEND CONFIGURATION
-         ------------------------------------------------------------------------
-         Replace the placeholder values below with your actual Google Form IDs:
-         1. Create a Google Form with 4 Short-Answer questions:
-            - Guest Name
-            - Attendance
-            - Number of Guests
-            - Blessing / Note
-         2. Click Preview (Eye icon) -> View Page Source -> search "entry." to
-            copy the 4 entry IDs and the <form action=".../formResponse"> URL.
-         3. (Optional) Link Form to a Google Sheet -> File -> Share -> Publish to web
-            -> Select sheet & Comma-separated values (.csv) -> paste URL below.
+         GOOGLE FORMS & GOOGLE SHEETS RSVP BACKEND CONFIGURATION (LIVE)
          ======================================================================== */
-      const GOOGLE_FORM_ACTION_URL = 'YOUR_GOOGLE_FORM_RESPONSE_URL';
-      const ENTRY_NAME             = 'entry.1111111111';
-      const ENTRY_ATTENDING        = 'entry.2222222222';
-      const ENTRY_GUESTS           = 'entry.3333333333';
-      const ENTRY_MESSAGE          = 'entry.4444444444';
-      const GOOGLE_SHEET_CSV_URL   = ''; // Optional: 'https://docs.google.com/spreadsheets/d/e/.../pub?output=csv'
+      const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSce22ss3eQz7v0cmiegJsKL4bkXsKBuGwFYkswFOOm208B3mQ/formResponse';
+      const ENTRY_NAME             = 'entry.1075682435';
+      const ENTRY_ATTENDING        = 'entry.337024421';
+      const ENTRY_GUESTS           = 'entry.1383365544';
+      const ENTRY_MESSAGE          = 'entry.2013815564';
+      const GOOGLE_SHEET_CSV_URL   = '';
 
       // Helper to verify whether real Google Form credentials have been configured
       function isGoogleFormConfigured() {
         return (
           typeof GOOGLE_FORM_ACTION_URL === 'string' &&
           GOOGLE_FORM_ACTION_URL.startsWith('https://docs.google.com/forms/') &&
-          !GOOGLE_FORM_ACTION_URL.includes('YOUR_GOOGLE_FORM_RESPONSE_URL') &&
-          !ENTRY_NAME.includes('1111111111')
+          !GOOGLE_FORM_ACTION_URL.includes('YOUR_GOOGLE_FORM_RESPONSE_URL')
         );
       }
 
@@ -1205,11 +1192,10 @@
       // 2b. Google Calendar Direct Render URL Helper (with sandboxed iframe fallback)
       var GCAL_URL =
         'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-        '&text=' + encodeURIComponent('Shashank & Saanvi - Wedding Ceremony') +
-        '&dates=20270202T120500/20270202T150000' +
-        '&ctz=Asia/Kolkata' +
-        '&location=' + encodeURIComponent('Khamitkar Bhavan Mangal Karyala, Kalaburagi - https://maps.app.goo.gl/4RAABTHAXJuh7o3g9') +
-        '&details=' + encodeURIComponent('Engagement on Feb 1, 2027 (6:00 PM) & Wedding Ceremony Muhurta on Feb 2, 2027 at 12:05 PM IST followed by wedding lunch.');
+        '&text=Shashank+%26+Saanvi+-+Wedding+Ceremony' +
+        '&dates=20270202T063500Z/20270202T093000Z' +
+        '&location=https%3A%2F%2Fmaps.app.goo.gl%2F4RAABTHAXJuh7o3g9' +
+        '&details=Sacred+Vedic+wedding+rituals+at+Khamitkar+Bhavan+Mangal+Karyala,+Kalaburagi.+Muhurta+at+12:05+PM+IST,+followed+by+wedding+lunch.+Engagement+Ceremony+on+Monday,+Feb+1,+2027.';
 
       var gcalBtn = document.getElementById('google-calendar-btn');
       if (gcalBtn) {
@@ -1329,9 +1315,9 @@
         statusText.textContent = 'Google Sheets Ready (Preview Mode)';
       }
 
-      // Automatically set guest count to 0 if unable to attend
+      // Automatically set guest count to valid option '1' if unable to attend so Google Forms validation succeeds
       attendingSelect.addEventListener('change', function () {
-        if (attendingSelect.value === 'Regretfully Unable to Attend') {
+        if (attendingSelect.value === 'Regretfully unable to attend') {
           countSelect.value = '1';
           countSelect.disabled = true;
         } else {
@@ -1355,7 +1341,7 @@
 
       function prependWish(entry) {
         var statusSummary = entry.attending;
-        if (entry.attending === 'Joyfully Attending' && entry.guests) {
+        if (entry.attending === 'Joyfully attending' && entry.guests) {
           statusSummary += ' • ' + entry.guests + (entry.guests === '1' ? ' Guest' : ' Guests');
         }
 
@@ -1445,7 +1431,7 @@
 
         var name = nameInput.value.trim();
         var attending = attendingSelect.value;
-        var guests = attending === 'Regretfully Unable to Attend' ? '0' : countSelect.value;
+        var guests = attending === 'Regretfully unable to attend' ? '1' : countSelect.value;
         var message = msgInput.value.trim();
 
         if (!name || !message) {
@@ -1462,19 +1448,19 @@
 
         if (isGoogleFormConfigured()) {
           try {
-            var formData = new URLSearchParams();
-            formData.append(ENTRY_NAME, name);
-            formData.append(ENTRY_ATTENDING, attending);
-            formData.append(ENTRY_GUESTS, guests);
-            formData.append(ENTRY_MESSAGE, message);
+            var params = new URLSearchParams();
+            params.append(ENTRY_NAME, name);
+            params.append(ENTRY_ATTENDING, attending);
+            params.append(ENTRY_GUESTS, guests);
+            params.append(ENTRY_MESSAGE, message);
 
             await fetch(GOOGLE_FORM_ACTION_URL, {
               method: 'POST',
               mode: 'no-cors',
               headers: {
-                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                'Content-Type': 'application/x-www-form-urlencoded'
               },
-              body: formData.toString()
+              body: params.toString()
             });
             sentToGoogle = true;
           } catch (err) {
@@ -1504,19 +1490,22 @@
         confirmBanner.classList.add('visible');
         if (sentToGoogle) {
           confirmTitle.textContent = 'RSVP Sent to Shashank & Saanvi!';
+          var guestSummary = attending === 'Regretfully unable to attend'
+            ? attending
+            : attending + ', ' + guests + ' guest' + (guests === '1' ? '' : 's');
           confirmBody.textContent =
-            'Thank you, ' + name + '. Your response (' + attending + ', ' + guests + ' guest' + (guests === '1' ? '' : 's') + ') and blessing have been recorded in our guest list.';
+            'Thank you, ' + name + '. Your response (' + guestSummary + ') and blessing have been recorded in our guest list.';
           showToast('RSVP & blessing recorded in Google Sheets!');
         } else {
-          confirmTitle.textContent = 'Blessing Added (Preview Mode)';
+          confirmTitle.textContent = 'Blessing Added';
           confirmBody.textContent =
-            'Thank you, ' + name + '! Your blessing is displayed below. Configure GOOGLE_FORM_ACTION_URL in index.html to sync RSVPs to Google Sheets.';
+            'Thank you, ' + name + '! Your blessing has been posted below.';
           showToast('Blessing posted to the Wall of Blessings!');
         }
 
         // Reset form fields and button state
         nameInput.value = '';
-        attendingSelect.value = 'Joyfully Attending';
+        attendingSelect.value = 'Joyfully attending';
         countSelect.disabled = false;
         countSelect.value = '2';
         msgInput.value = '';
