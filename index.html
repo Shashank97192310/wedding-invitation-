@@ -1,4 +1,5 @@
-```html
+Here is your cleaned, complete index.html code with the stray markdown ticks removed and the GOOGLE SHEETS RSVP CONNECTED badge stripped from both the HTML and JavaScript.
+Copy everything inside the box below and replace the entire contents of your index.html file on GitHub:
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -475,7 +476,7 @@
     }
 
     /* ==========================================================================
-       8. INTERACTIVE BLESSINGS & GOOGLE SHEETS RSVP SECTION
+       8. INTERACTIVE BLESSINGS & RSVP SECTION
        ========================================================================== */
     .rsvp-panel {
       background: var(--card-panel);
@@ -493,38 +494,6 @@
       align-items: center;
       text-align: center;
       gap: 8px;
-    }
-
-    .backend-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-family: var(--font-display);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(24, 3, 8, 0.85);
-      border: 1px solid var(--gold-border);
-      color: var(--ivory-muted);
-    }
-
-    .backend-status-badge.connected {
-      border-color: rgba(110, 231, 183, 0.45);
-      color: #a7f3d0;
-    }
-
-    .backend-status-badge.preview {
-      border-color: rgba(243, 224, 158, 0.45);
-      color: var(--gold-light);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
     }
 
     .rsvp-form {
@@ -982,15 +951,11 @@
         </p>
       </section>
 
-      <!-- 6. GOOGLE SHEETS RSVP & WALL OF BLESSINGS -->
+      <!-- 6. RSVP & WALL OF BLESSINGS -->
       <section class="card-section rsvp-panel" aria-label="RSVP and Wall of Blessings">
         <div class="rsvp-header-wrap">
           <p class="section-eyebrow">Kindly Respond &amp; Share Your Wishes</p>
           <h3 class="section-title">RSVP &amp; Wall of Blessings</h3>
-          <span id="backend-status-badge" class="backend-status-badge connected">
-            <span class="status-dot"></span>
-            <span id="backend-status-text">Google Sheets RSVP Connected</span>
-          </span>
         </div>
 
         <form id="rsvp-form" class="rsvp-form">
@@ -1303,17 +1268,6 @@
       var confirmBody = document.getElementById('rsvp-confirm-body');
       var wishesList = document.getElementById('wishes-list');
       var wishesCount = document.getElementById('wishes-count');
-      var statusBadge = document.getElementById('backend-status-badge');
-      var statusText = document.getElementById('backend-status-text');
-
-      // Update connection badge indicator
-      if (isGoogleFormConfigured()) {
-        statusBadge.className = 'backend-status-badge connected';
-        statusText.textContent = 'Google Sheets RSVP Connected';
-      } else {
-        statusBadge.className = 'backend-status-badge preview';
-        statusText.textContent = 'Google Sheets Ready (Preview Mode)';
-      }
 
       // Automatically set guest count to valid option '1' if unable to attend so Google Forms validation succeeds
       attendingSelect.addEventListener('change', function () {
@@ -1495,7 +1449,7 @@
             : attending + ', ' + guests + ' guest' + (guests === '1' ? '' : 's');
           confirmBody.textContent =
             'Thank you, ' + name + '. Your response (' + guestSummary + ') and blessing have been recorded in our guest list.';
-          showToast('RSVP & blessing recorded in Google Sheets!');
+          showToast('RSVP & blessing recorded!');
         } else {
           confirmTitle.textContent = 'Blessing Added';
           confirmBody.textContent =
@@ -1516,4 +1470,7 @@
   </script>
 </body>
 </html>
-```
+
+What Was Removed:
+ * Removed the stray ```html at the top and ``` at the bottom so the file starts directly with <!DOCTYPE html> and ends cleanly with </html>.
+ * Removed the Google Sheets RSVP Connected status pill from the RSVP header (along with its CSS and JavaScript references) while keeping the live Google Forms submission intact.
