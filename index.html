@@ -934,7 +934,7 @@
           <a
             id="google-maps-btn"
             href="https://maps.app.goo.gl/4RAABTHAXJuh7o3g9"
-            target="_top"
+            target="_blank"
             rel="noopener noreferrer"
             class="btn btn-gold"
           >
@@ -980,17 +980,6 @@
             id="save-calendar-btn"
             style="background: none; border: none; color: var(--gold-light); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0 2px;"
           >Download .ics Calendar File</button>
-        </p>
-
-        <p style="font-size: 0.92rem; color: var(--ivory-muted); margin-top: 2px;">
-          Direct Maps Link:
-          <a
-            id="google-maps-direct-link"
-            href="https://maps.app.goo.gl/4RAABTHAXJuh7o3g9"
-            target="_top"
-            rel="noopener noreferrer"
-            style="color: var(--gold-light); text-decoration: underline; word-break: break-all;"
-          >https://maps.app.goo.gl/4RAABTHAXJuh7o3g9</a>
         </p>
       </section>
 
@@ -1213,70 +1202,7 @@
       tickCountdown();
       setInterval(tickCountdown, 1000);
 
-      // 2b. Native Mobile Google Maps App Launcher (Android intent:// + iOS comgooglemaps:// + Web Fallback)
-      var MAPS_WEB_URL = 'https://maps.app.goo.gl/4RAABTHAXJuh7o3g9';
-      var MAPS_ANDROID_INTENT =
-        'intent://maps.app.goo.gl/4RAABTHAXJuh7o3g9#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=' +
-        encodeURIComponent(MAPS_WEB_URL) +
-        ';end';
-      var MAPS_IOS_SCHEME =
-        'comgooglemaps://?q=' +
-        encodeURIComponent('Khamitkar Bhavan Mangal Karyala, Kalaburagi');
-
-      function openGoogleMaps(e) {
-        if (e) e.preventDefault();
-        var ua = navigator.userAgent || navigator.vendor || window.opera || '';
-        var isAndroid = /android/i.test(ua);
-        var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-
-        try {
-          if (isAndroid) {
-            // Triggers native Google Maps app directly on Android devices (including inside WhatsApp browser)
-            window.top.location.href = MAPS_ANDROID_INTENT;
-            return;
-          }
-
-          if (isIOS) {
-            // Attempts native Google Maps app on iOS, falling back to universal HTTPS link if not installed
-            var start = Date.now();
-            window.location.href = MAPS_IOS_SCHEME;
-            setTimeout(function () {
-              if (Date.now() - start < 2000) {
-                window.top.location.href = MAPS_WEB_URL;
-              }
-            }, 1200);
-            return;
-          }
-
-          // Desktop or non-mobile browser
-          var newWin = window.open(MAPS_WEB_URL, '_blank', 'noopener,noreferrer');
-          if (!newWin || newWin.closed) {
-            window.top.location.href = MAPS_WEB_URL;
-          }
-        } catch (err) {
-          // Fallback if sandboxed preview environment blocks top-level navigation
-          var tempMapInput = document.createElement('textarea');
-          tempMapInput.value = MAPS_WEB_URL;
-          tempMapInput.style.position = 'fixed';
-          tempMapInput.style.left = '-9999px';
-          document.body.appendChild(tempMapInput);
-          tempMapInput.select();
-          try {
-            document.execCommand('copy');
-            showToast('Maps link copied! Once hosted on GitHub Pages, tapping opens the Maps app directly.');
-          } catch (copyErr) {
-            window.location.href = MAPS_WEB_URL;
-          }
-          document.body.removeChild(tempMapInput);
-        }
-      }
-
-      var mapsBtn = document.getElementById('google-maps-btn');
-      var mapsDirectLink = document.getElementById('google-maps-direct-link');
-      if (mapsBtn) mapsBtn.addEventListener('click', openGoogleMaps);
-      if (mapsDirectLink) mapsDirectLink.addEventListener('click', openGoogleMaps);
-
-      // 2c. Google Calendar Direct Render URL Helper (with sandboxed iframe fallback)
+      // 2b. Google Calendar Direct Render URL Helper (with sandboxed iframe fallback)
       var GCAL_URL =
         'https://calendar.google.com/calendar/render?action=TEMPLATE' +
         '&text=' + encodeURIComponent('Shashank & Saanvi - Wedding Ceremony') +
