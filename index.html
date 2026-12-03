@@ -56,6 +56,161 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    body.curtain-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ==========================================================================
+       1B. TAP-TO-OPEN ROYAL CURTAIN OVERLAY & FLOATING AUDIO CONTROL
+       ========================================================================== */
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background:
+        repeating-conic-gradient(
+          from 0deg at 50% 50%,
+          rgba(212, 175, 55, 0.04) 0deg 10deg,
+          transparent 10deg 20deg
+        ),
+        radial-gradient(circle at center, #4a0414 0%, #180207 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .welcome-curtain.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-inner {
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .curtain-mantras {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 4px;
+    }
+
+    .curtain-mantra-line {
+      font-family: var(--font-display);
+      font-size: clamp(0.68rem, 2.2vw, 0.82rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    .curtain-kalash {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-primary);
+      background: rgba(24, 3, 8, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .curtain-names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .curtain-name {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 8vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--gold-light);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .curtain-amp {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--gold-primary);
+    }
+
+    .tap-open-btn {
+      margin-top: 8px;
+      padding: 15px 40px;
+      border-radius: 999px;
+      background: rgba(24, 3, 8, 0.6);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow:
+        0 0 0 4px rgba(24, 3, 8, 0.5),
+        0 0 0 5px rgba(212, 175, 55, 0.35),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tap-open-btn:hover {
+      background: rgba(74, 4, 20, 0.9);
+      transform: scale(1.03);
+    }
+
+    .tap-open-btn:active {
+      transform: scale(0.98);
+    }
+
+    .music-toggle-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 950;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(24, 3, 8, 0.9);
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .music-toggle-btn.visible {
+      display: flex;
+    }
+
+    .music-toggle-btn:hover {
+      transform: scale(1.06);
+      background: #4a0414;
+    }
+
     /* ==========================================================================
        2. CENTERED PAGE WRAPPER & DOUBLE ANTIQUE-GOLD FRAME
        ========================================================================== */
@@ -731,14 +886,70 @@
     }
 
     @media (max-width: 380px) {
-      .mantra-line {
-        font-size: 0.68rem;
+      .mantra-line,
+      .curtain-mantra-line {
+        font-size: 0.65rem;
         letter-spacing: 0.05em;
       }
     }
   </style>
 </head>
-<body>
+<body class="curtain-locked">
+
+  <!-- Background Wedding Song (Upload song.mp3 in same GitHub folder as index.html) -->
+  <audio id="bg-music" src="Radhe%208K%20Video%20Song%20-%20Ibbani%20Tabbida%20lleyali%20Vihan%20Mayuri%20Ankita%20Gagan%20Baderiya%20Paramvah.mp3" loop preload="auto"></audio>
+
+
+  <!-- Tap-to-Open Welcome Curtain -->
+  <div id="welcome-curtain" class="welcome-curtain" role="dialog" aria-modal="true" aria-label="Welcome Invitation">
+    <div class="curtain-inner">
+      <div class="curtain-mantras">
+        <p class="curtain-mantra-line">|| Shri Mallikarjun Prasanna ||</p>
+        <p class="curtain-mantra-line">|| Sri Veerbhadreshwar Prasanna ||</p>
+      </div>
+
+      <div class="curtain-kalash" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 22 C24 14 14 16 12 22 C18 22 25 22 32 22 Z" fill="rgba(212, 175, 55, 0.25)" />
+          <path d="M32 22 C40 14 50 16 52 22 C46 22 39 22 32 22 Z" fill="rgba(212, 175, 55, 0.25)" />
+          <path d="M26 21 C20 11 16 9 14 12 C17 16 21 19 26 21 Z" fill="rgba(212, 175, 55, 0.25)" />
+          <path d="M38 21 C44 11 48 9 50 12 C47 16 43 19 38 21 Z" fill="rgba(212, 175, 55, 0.25)" />
+          <path d="M24 22 C24 12 40 12 40 22" fill="rgba(212, 175, 55, 0.35)" />
+          <path d="M32 14 V9" />
+          <path d="M22 23 H42" stroke-width="2.4" />
+          <path d="M25 23 L23 28 C16 32 15 44 22 51 H42 C49 44 48 32 41 28 L39 23" fill="rgba(212, 175, 55, 0.18)" />
+          <path d="M32 34 V44 M27 39 H37 M32 34 H36 M32 44 H28 M27 39 V35 M37 39 V43" stroke-width="1.6" />
+          <path d="M20 51 H44 L46 55 H18 Z" fill="rgba(212, 175, 55, 0.3)" />
+        </svg>
+      </div>
+
+      <div class="curtain-names">
+        <span class="curtain-name">Shashank</span>
+        <span class="curtain-amp">&amp;</span>
+        <span class="curtain-name">Saanvi</span>
+      </div>
+
+      <button type="button" id="tap-open-btn" class="tap-open-btn">
+        Tap to Open
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music Mute / Play Button -->
+  <button type="button" id="music-toggle-btn" class="music-toggle-btn" aria-label="Toggle Background Music" title="Mute / Play Music">
+    <!-- Playing Icon -->
+    <svg id="icon-music-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <!-- Muted Icon -->
+    <svg id="icon-music-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
 
   <!-- Toast Feedback Banner -->
   <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
@@ -1078,6 +1289,62 @@
 
   <script>
     (function () {
+      /* ========================================================================
+         0. TAP-TO-OPEN CURTAIN & BACKGROUND MUSIC CONTROLLER
+         ======================================================================== */
+      var curtainEl = document.getElementById('welcome-curtain');
+      var tapOpenBtn = document.getElementById('tap-open-btn');
+      var bgMusic = document.getElementById('bg-music');
+      var musicToggleBtn = document.getElementById('music-toggle-btn');
+      var iconMusicOn = document.getElementById('icon-music-on');
+      var iconMusicOff = document.getElementById('icon-music-off');
+
+      function updateMusicIcons(isPlaying) {
+        if (isPlaying) {
+          iconMusicOn.style.display = 'block';
+          iconMusicOff.style.display = 'none';
+        } else {
+          iconMusicOn.style.display = 'none';
+          iconMusicOff.style.display = 'block';
+        }
+      }
+
+      if (tapOpenBtn && curtainEl) {
+        tapOpenBtn.addEventListener('click', function () {
+          curtainEl.classList.add('hidden');
+          document.body.classList.remove('curtain-locked');
+          if (musicToggleBtn) {
+            musicToggleBtn.classList.add('visible');
+          }
+          if (bgMusic) {
+            bgMusic.volume = 0.85;
+            var playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(function () {
+                  updateMusicIcons(true);
+                })
+                .catch(function () {
+                  updateMusicIcons(false);
+                });
+            }
+          }
+        });
+      }
+
+      if (musicToggleBtn && bgMusic) {
+        musicToggleBtn.addEventListener('click', function () {
+          if (bgMusic.paused) {
+            bgMusic.play().then(function () {
+              updateMusicIcons(true);
+            }).catch(function () {});
+          } else {
+            bgMusic.pause();
+            updateMusicIcons(false);
+          }
+        });
+      }
+
       /* ========================================================================
          GOOGLE FORMS & GOOGLE SHEETS RSVP BACKEND CONFIGURATION (LIVE)
          ======================================================================== */
