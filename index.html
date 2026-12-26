@@ -9,12 +9,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shashank97192310.github.io/wedding-invitation-/" />
   <meta property="og:title" content="Shashank &amp; Saanvi | Wedding Invitation" />
-  <meta property="og:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi (Free food included!)" />
+  <meta property="og:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi • Tap to open your invite!" />
   <meta property="og:image" content="https://shashank97192310.github.io/wedding-invitation-/WA_1798272229705.png" />
   <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shashank &amp; Saanvi | Wedding Invitation" />
-  <meta name="twitter:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi" />
+  <meta name="twitter:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi • Tap to open your invite!" />
   <meta name="twitter:image" content="https://shashank97192310.github.io/wedding-invitation-/WA_1798272229705.png" />
 
   <!-- Google Fonts with Classic Serif Fallbacks -->
@@ -172,13 +172,6 @@
       font-size: 1.75rem;
       line-height: 1;
       color: var(--gold-primary);
-    }
-
-    .curtain-silly {
-      font-size: 1rem;
-      font-style: italic;
-      color: var(--text-muted);
-      max-width: 320px;
     }
 
     .tap-open-btn {
@@ -945,8 +938,6 @@
         <span class="curtain-name">Saanvi</span>
       </div>
 
-      <p class="curtain-silly">Warning: Opening this may cause uncontrollable smiling, loud music, and sudden cravings for wedding sweets.</p>
-
       <button type="button" id="tap-open-btn" class="tap-open-btn">
         Tap to Open
       </button>
@@ -1027,7 +1018,7 @@
 
         <h2 class="couple-name">Saanvi</h2>
 
-        <p class="silly-tagline">We’re finally making it official — mostly so everyone gets a really good lunch.</p>
+        <p class="silly-tagline">Two people, one adventure, and zero return policy.</p>
       </section>
 
       <!-- 3. LIVE COUNTDOWN TIMER -->
@@ -1078,7 +1069,7 @@
                 Kalaburagi
               </p>
             </div>
-            <p>Ring exchange, loud cheering, and questionable dance moves. Please bring your best smile.</p>
+            <p>Ring exchange, loud cheering, and questionable dance moves. Warm up your wrists for applause.</p>
           </div>
 
           <div class="event-card">
@@ -1092,7 +1083,7 @@
                 Kalaburagi
               </p>
             </div>
-            <p>Sacred Vedic rituals followed by the main event: a glorious wedding lunch. Come hungry!</p>
+            <p>Sacred Vedic rituals, happy tears, and way too many family photos. Bring your best side!</p>
           </div>
         </div>
       </section>
@@ -1166,7 +1157,7 @@
           <p class="section-eyebrow">Kindly Respond &amp; Share Your Wishes</p>
           <h3 class="section-title">RSVP &amp; Wall of Blessings</h3>
           <p style="font-size: 0.98rem; font-style: italic; color: var(--text-muted);">
-            Help us count plates so nobody has to fight over the last gulab jamun.
+            Confirm below so we know who to wave at from the stage.
           </p>
         </div>
 
@@ -1186,7 +1177,7 @@
             <div class="form-group">
               <label for="guest-attending" class="form-label">Attendance *</label>
               <select id="guest-attending" class="form-control">
-                <option value="Joyfully attending">Joyfully attending (here for the food &amp; love!)</option>
+                <option value="Joyfully attending">Joyfully attending</option>
                 <option value="Regretfully unable to attend">Regretfully unable to attend</option>
               </select>
             </div>
@@ -1279,7 +1270,7 @@
 
         <p class="footer-regards">With love, Shashank &amp; Saanvi • February 2, 2027</p>
         <p class="footer-presence">Awaiting your gracious presence</p>
-        <p class="footer-silly">P.S. Please don’t be late — the muhurta won’t wait, and neither will the food!</p>
+        <p class="footer-silly">P.S. Officially accepting unsolicited marriage advice at the venue.</p>
       </footer>
 
     </article>
@@ -1699,7 +1690,7 @@
             ? attending
             : attending + (guests === '2' ? ' (Bringing +1)' : ' (Solo)');
           confirmBody.textContent =
-            'Thank you, ' + name + '. Your response (' + guestSummary + ')' + (message ? ' and blessing have' : ' has') + ' been recorded. Save room for dessert!';
+            'Thank you, ' + name + '. Your response (' + guestSummary + ')' + (message ? ' and blessing have' : ' has') + ' been recorded. See you on the dance floor!';
           showToast(message ? 'RSVP & blessing recorded!' : 'RSVP recorded!');
         } else {
           confirmTitle.textContent = message ? 'Blessing Added' : 'RSVP Recorded';
