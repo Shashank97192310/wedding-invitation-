@@ -10,14 +10,12 @@
   <meta property="og:url" content="https://shashank97192310.github.io/wedding-invitation-/" />
   <meta property="og:title" content="Shashank &amp; Saanvi | Wedding Invitation" />
   <meta property="og:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi (Free food included!)" />
-  <meta property="og:image" content="https://shashank97192310.github.io/wedding-invitation-/thumb.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://shashank97192310.github.io/wedding-invitation-/WA_1798272229705.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shashank &amp; Saanvi | Wedding Invitation" />
   <meta name="twitter:description" content="Feb 1 &amp; 2, 2027 • Khamitkar Bhavan Mangal Karyala, Kalaburagi" />
-  <meta name="twitter:image" content="https://shashank97192310.github.io/wedding-invitation-/thumb.jpg" />
+  <meta name="twitter:image" content="https://shashank97192310.github.io/wedding-invitation-/WA_1798272229705.png" />
 
   <!-- Google Fonts with Classic Serif Fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -130,16 +128,25 @@
       white-space: nowrap;
     }
 
-    .curtain-kalash {
-      width: 66px;
-      height: 66px;
+    .curtain-logo-img {
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold-primary);
+      object-fit: cover;
+      border: 2px solid var(--gold-primary);
+      box-shadow: 0 8px 24px rgba(94, 23, 38, 0.14);
       background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(94, 23, 38, 0.1);
+    }
+
+    .header-logo-img {
+      width: 112px;
+      height: 112px;
+      margin-top: 4px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 4px 14px rgba(184, 145, 42, 0.18);
+      background: #ffffff;
     }
 
     .curtain-names {
@@ -280,7 +287,7 @@
     }
 
     /* ==========================================================================
-       3. HEADER, INVOCATIONS & KALASH EMBLEM
+       3. HEADER, INVOCATIONS & LOGO
        ========================================================================== */
     .header-section {
       text-align: center;
@@ -316,19 +323,6 @@
       text-transform: uppercase;
       color: var(--maroon-deep);
       white-space: nowrap;
-    }
-
-    .kalash-badge {
-      width: 72px;
-      height: 72px;
-      margin-top: 4px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-primary);
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(184, 145, 42, 0.18);
     }
 
     .gold-divider {
@@ -943,20 +937,7 @@
         <p class="curtain-mantra-line">|| Sri Veerbhadreshwar Prasanna ||</p>
       </div>
 
-      <div class="curtain-kalash" aria-hidden="true">
-        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="#b8912a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M32 22 C24 14 14 16 12 22 C18 22 25 22 32 22 Z" fill="rgba(184, 145, 42, 0.22)" />
-          <path d="M32 22 C40 14 50 16 52 22 C46 22 39 22 32 22 Z" fill="rgba(184, 145, 42, 0.22)" />
-          <path d="M26 21 C20 11 16 9 14 12 C17 16 21 19 26 21 Z" fill="rgba(184, 145, 42, 0.22)" />
-          <path d="M38 21 C44 11 48 9 50 12 C47 16 43 19 38 21 Z" fill="rgba(184, 145, 42, 0.22)" />
-          <path d="M24 22 C24 12 40 12 40 22" fill="rgba(184, 145, 42, 0.3)" />
-          <path d="M32 14 V9" />
-          <path d="M22 23 H42" stroke-width="2.4" />
-          <path d="M25 23 L23 28 C16 32 15 44 22 51 H42 C49 44 48 32 41 28 L39 23" fill="rgba(184, 145, 42, 0.14)" />
-          <path d="M32 34 V44 M27 39 H37 M32 34 H36 M32 44 H28 M27 39 V35 M37 39 V43" stroke-width="1.6" />
-          <path d="M20 51 H44 L46 55 H18 Z" fill="rgba(184, 145, 42, 0.26)" />
-        </svg>
-      </div>
+      <img src="WA_1798272229705.png" alt="Shashank &amp; Saanvi SS Monogram" class="curtain-logo-img" />
 
       <div class="curtain-names">
         <span class="curtain-name">Shashank</span>
@@ -1006,7 +987,7 @@
         </svg>
       </div>
 
-      <!-- 1. HEADER, TWO-LINE SACRED INVOCATIONS & KALASH EMBLEM -->
+      <!-- 1. HEADER, TWO-LINE SACRED INVOCATIONS & LOGO -->
       <header class="card-section header-section">
         <div class="corner-row" aria-hidden="true">
           <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#b8912a" stroke-width="1.5">
@@ -1026,20 +1007,7 @@
           <p class="mantra-line">|| Sri Veerbhadreshwar Prasanna ||</p>
         </div>
 
-        <div class="kalash-badge" aria-hidden="true">
-          <svg width="48" height="48" viewBox="0 0 64 64" fill="none" stroke="#b8912a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 22 C24 14 14 16 12 22 C18 22 25 22 32 22 Z" fill="rgba(184, 145, 42, 0.22)" />
-            <path d="M32 22 C40 14 50 16 52 22 C46 22 39 22 32 22 Z" fill="rgba(184, 145, 42, 0.22)" />
-            <path d="M26 21 C20 11 16 9 14 12 C17 16 21 19 26 21 Z" fill="rgba(184, 145, 42, 0.22)" />
-            <path d="M38 21 C44 11 48 9 50 12 C47 16 43 19 38 21 Z" fill="rgba(184, 145, 42, 0.22)" />
-            <path d="M24 22 C24 12 40 12 40 22" fill="rgba(184, 145, 42, 0.3)" />
-            <path d="M32 14 V9" />
-            <path d="M22 23 H42" stroke-width="2.4" />
-            <path d="M25 23 L23 28 C16 32 15 44 22 51 H42 C49 44 48 32 41 28 L39 23" fill="rgba(184, 145, 42, 0.14)" />
-            <path d="M32 34 V44 M27 39 H37 M32 34 H36 M32 44 H28 M27 39 V35 M37 39 V43" stroke-width="1.6" />
-            <path d="M20 51 H44 L46 55 H18 Z" fill="rgba(184, 145, 42, 0.26)" />
-          </svg>
-        </div>
+        <img src="WA_1798272229705.png" alt="Shashank &amp; Saanvi SS Monogram" class="header-logo-img" />
 
         <div class="gold-divider"></div>
         <p class="families-subtitle">With Divine Blessings</p>
@@ -1519,11 +1487,11 @@
         }
       });
 
-      // 4. Share Invite (Clean URL Share with ?v=5 cache-buster for WhatsApp thumbnail)
+      // 4. Share Invite (Clean URL Share with ?v=7 cache-buster for WhatsApp thumbnail)
       var shareBtn = document.getElementById('share-invite-btn');
       shareBtn.addEventListener('click', function () {
         var title = 'Shashank & Saanvi | Wedding Invitation';
-        var url = 'https://shashank97192310.github.io/wedding-invitation-/?v=5';
+        var url = 'https://shashank97192310.github.io/wedding-invitation-/?v=7';
 
         if (navigator.share) {
           navigator.share({ title: title, url: url }).catch(function () {});
